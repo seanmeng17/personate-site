@@ -50,7 +50,11 @@ document.querySelectorAll('.filters').forEach((filterGroup) => {
   });
 });
 
-const essayHeadings = [...document.querySelectorAll('.longform-content h2, .longform-content h3')];
+const essayHeadings = [...document.querySelectorAll('.longform-content h2, .longform-content h3')]
+  .filter((heading) => (
+    !heading.closest('.glossary-disclosure, .endnotes')
+    && !heading.classList.contains('exhibit-heading')
+  ));
 
 if (essayHeadings.length) {
   const usedIds = new Set();
